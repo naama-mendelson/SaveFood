@@ -1,0 +1,61 @@
+/* Admin entry as side tab */
+#adminEntryBtn{
+  position:fixed;
+  right:-5px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  width:2.2rem;
+  height:2.2rem;
+  border-radius:50%;
+  border:2px solid var(--accent);
+  background:linear-gradient(135deg, var(--card), color-mix(in oklab, var(--accent) 10%, var(--card)));
+  color:var(--text);
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:-2px 0 10px rgba(0,0,0,.25), 0 0 0 3px rgba(37,161,142,0.1);
+  z-index:999;
+  font-size:1.1rem;
+}
+:root[data-theme="light"] #adminEntryBtn{
+  background:linear-gradient(135deg, #ffffff, #f0f3f7);
+  box-shadow:-4px 0 16px rgba(0,0,0,.15), inset 1px 0 0 rgba(29,143,126,0.2);
+}
+#adminEntryBtn:hover,#adminEntryBtn:focus-visible{
+  transform:translateY(-50%) translateX(-8px);
+  box-shadow:-8px 0 24px rgba(37,161,142,.4), inset 1px 0 0 rgba(37,161,142,0.4);
+  background:linear-gradient(135deg, color-mix(in oklab, var(--accent) 12%, var(--card)), color-mix(in oklab, var(--accent) 15%, var(--card)));
+  border-color:#5bc9b3;
+}
+
+/* Responsive for mobile */
+@media (max-width:768px){
+  #adminEntryBtn{
+    right:-3px;
+    width:2rem;
+    height:2rem;
+    font-size:1rem;
+    box-shadow:-2px 0 8px rgba(0,0,0,.2), 0 0 0 2px rgba(37,161,142,0.1);
+  }
+  #adminEntryBtn:hover,#adminEntryBtn:focus-visible{
+    transform:translateY(-50%) translateX(-6px);
+    box-shadow:-6px 0 16px rgba(37,161,142,.35), 0 0 0 3px rgba(37,161,142,0.15);
+  }
+}
+
+@media (max-width:480px){
+  #adminEntryBtn{
+    right:-2px;
+    width:1.8rem;
+    height:1.8rem;
+    font-size:0.9rem;
+    border-width:1.5px;
+  }
+}
+
+/* Simple dialog sizing */
+#adminPwdDialog .modal-card{min-width:min(520px,calc(100vw - 2rem));}
+#adminPwdDialog .error{color:var(--danger);margin:0}

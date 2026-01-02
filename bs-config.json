@@ -1,0 +1,15 @@
+  {
+    "port": 3000,
+    "server": {
+      "baseDir": "public",
+      "index": "home.html"
+    },
+    "files": [
+      "public/**/*.html",
+      "public/**/*.css",
+      "public/assets/js/**/*.js"
+    ],
+    "watchOptions": {
+      "ignoreInitial": true
+    }
+  }

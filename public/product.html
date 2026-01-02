@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAVEFOOD - פרטי מוצר</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+    
+    .product-page{
+      display:grid;
+      gap:2rem;
+      max-width:900px;
+      margin-inline:auto;
+      padding:2rem 1rem;
+      animation:fadeIn .6s ease-out;
+    }
+    .product-hero{display:grid;gap:1.5rem}
+    .product-aside{
+      background:linear-gradient(135deg,var(--card) 0%,color-mix(in oklab,var(--card) 97%,var(--accent)) 100%);
+      border:2px solid transparent;
+      background-clip:padding-box;
+      position:relative;
+      border-radius:2rem;
+      padding:2rem;
+      box-shadow:0 12px 40px rgba(0,0,0,.25),0 0 0 1px var(--border);
+      transition:all .3s ease;
+    }
+    .product-aside::before{
+      content:'';
+      position:absolute;
+      inset:-2px;
+      background:linear-gradient(135deg,var(--accent),color-mix(in oklab,var(--accent) 70%,#000));
+      border-radius:2rem;
+      opacity:0;
+      transition:opacity .3s ease;
+      z-index:-1;
+    }
+    .product-aside:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 50px rgba(0,0,0,.3),0 0 0 1px var(--accent);
+    }
+    .product-aside:hover::before{opacity:.3}
+    .product-aside h2{
+      color:var(--accent);
+      font-size:2rem;
+      margin-top:0;
+      margin-bottom:1.5rem;
+      font-weight:900;
+      letter-spacing:.5px;
+      background:linear-gradient(135deg,var(--accent),color-mix(in oklab,var(--accent) 120%,#fff));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .product-aside .line{
+      margin:.75rem 0;
+      padding:.75rem 1rem;
+      background:var(--field);
+      border-radius:1rem;
+      border:1px solid var(--border);
+      transition:all .3s cubic-bezier(.4,0,.2,1);
+      position:relative;
+      overflow:hidden;
+    }
+    .product-aside .line::before{
+      content:'';
+      position:absolute;
+      left:-100%;
+      top:0;
+      width:100%;
+      height:100%;
+      background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--accent) 15%,transparent),transparent);
+      transition:left .5s ease;
+    }
+    .product-aside .line:hover{
+      background:color-mix(in oklab,var(--field) 95%,var(--accent));
+      transform:translateX(-4px) scale(1.02);
+      border-color:var(--accent);
+      box-shadow:0 4px 12px rgba(37,161,142,.2);
+    }
+    .product-aside .line:hover::before{left:100%}
+    .product-aside .line strong{
+      color:var(--accent);
+      font-weight:800;
+      font-size:1.05rem;
+    }
+    .muted{color:var(--muted)}
+    .tags{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+    .tag{
+      background:linear-gradient(135deg,var(--accent),color-mix(in oklab,var(--accent) 80%,#000));
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      padding:.4rem 1rem;
+      font-size:.95rem;
+      font-weight:700;
+      box-shadow:0 4px 12px rgba(37,161,142,.4);
+      transition:all .3s ease;
+      cursor:default;
+    }
+    .tag:hover{
+      transform:translateY(-2px) scale(1.05);
+      box-shadow:0 6px 20px rgba(37,161,142,.5);
+    }
+    .actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+    .section{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:2rem;
+      padding:2rem;
+      box-shadow:0 8px 30px rgba(0,0,0,.2);
+      transition:all .3s ease;
+    }
+    .section:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 40px rgba(0,0,0,.25);
+    }
+    .section h3{
+      color:var(--accent);
+      font-size:1.6rem;
+      margin-top:0;
+      margin-bottom:1.5rem;
+      font-weight:800;
+      position:relative;
+      padding-bottom:.75rem;
+    }
+    .section h3::after{
+      content:'';
+      position:absolute;
+      bottom:0;
+      right:0;
+      width:60px;
+      height:3px;
+      background:linear-gradient(90deg,var(--accent),transparent);
+      border-radius:999px;
+    }
+    .section .line{
+      margin:.75rem 0;
+      padding:.75rem;
+      border-radius:.75rem;
+      transition:all .2s ease;
+    }
+    .section .line:hover{
+      background:var(--field);
+    }
+    .section .line:last-of-type{
+      border-bottom:none;
+    }
+    .back-link{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      transition:all .3s cubic-bezier(.4,0,.2,1);
+      font-weight:600;
+    }
+    .back-link:hover{
+      transform:translateX(6px) scale(1.05);
+      box-shadow:0 4px 12px rgba(37,161,142,.3);
+    }
+    .countdown{
+      color:var(--warn);
+      font-weight:800;
+      font-size:1.1rem;
+      animation:pulse 2s ease-in-out infinite;
+      display:inline-block;
+    }
+    .price{
+      font-size:1.3rem;
+      font-weight:900;
+      color:var(--accent);
+      text-shadow:0 2px 4px rgba(37,161,142,.2);
+    }
+    #shopMap{
+      border-radius:1.5rem;
+      box-shadow:0 4px 16px rgba(0,0,0,.2);
+      transition:all .3s ease;
+    }
+    #shopMap:hover{
+      transform:scale(1.02);
+      box-shadow:0 8px 24px rgba(0,0,0,.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="product-page">
+    <p><a href="./index.html" class="btn back-link" aria-label="חזרה לחנות">🔙 חזרה לחנות</a></p>
+
+    <section class="product-hero">
+      <aside class="product-aside section">
+        <h2 id="productTitle">שם מוצר - ספק</h2>
+        <div class="line"><strong>מחיר:</strong> <span id="price" class="price">₪0</span> <span id="was" class="muted" style="text-decoration:line-through"></span></div>
+        <div class="line"><strong>כמות זמינה:</strong> <span id="qty">0</span></div>
+        <div class="line"><strong>זמין עוד:</strong> <span class="countdown" id="left">—</span></div>
+        <div class="line"><strong>קטגוריה:</strong> <span id="category">—</span></div>
+        <p id="desc" class="muted">תיאור: מוצר טרי שנשאר מסוף היום. ניתן לאיסוף מהחנות.</p>
+        <div class="actions" style="margin-top:.75rem">
+          <a class="btn" id="contactBtn" target="_blank" rel="noopener">צור קשר עם החנות</a>
+          <a class="btn" id="navBtn" target="_blank" rel="noopener">נווט לחנות</a>
+        </div>
+        <div class="tags" id="tags" style="margin-top:.75rem"></div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h3>פרטי החנות</h3>
+      <div class="line"><strong>שם:</strong> <span id="shopName">—</span></div>
+      <div class="line"><strong>כתובת:</strong> <span id="shopAddr">—</span></div>
+      <div class="line"><strong>זמני פתיחה:</strong> <span id="shopHours">א’-ה’ 08:00–22:00</span></div>
+      <div class="line"><strong>טלפון:</strong> <a id="shopPhone" class="btn" href="#">התקשרו</a> <a id="shopWhatsApp" class="btn" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div style="margin-top:.75rem">
+        <iframe id="shopMap" title="מפת החנות" style="width:100%;height:260px;border:0;border-radius:.75rem" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="loadingOverlay" aria-hidden="true"><div class="spinner" role="status" aria-label="טוען"></div></div>
+
+  <script type="module" src="./assets/js/seed.js"></script>
+  <script type="module" src="./assets/js/header.js"></script>
+  <script type="module" src="./assets/js/nav.js"></script>
+  <script type="module" src="./assets/js/product.js"></script>
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap">
+      <div class="cols">
+        <section aria-labelledby="fContact">
+          <h3 id="fContact" class="visually-hidden">פרטי קשר</h3>
+          <p class="muted">דוא"ל: support@savefood.local</p>
+          <p class="muted">טלפון: 03-555-0000</p>
+        </section>
+        <nav aria-labelledby="fLinks">
+          <h3 id="fLinks" class="visually-hidden">קישורים</h3>
+          <a href="./privacy.html">מדיניות פרטיות</a>
+          <br />
+          <a href="./terms.html">תנאי שימוש</a>
+        </nav>
+      </div>
+      <small>© כל הזכויות שמורות SAVEFOOD</small>
+    </div>
+  </footer>
+</body>
+</html>

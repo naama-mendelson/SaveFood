@@ -1,0 +1,86 @@
+<dialog id="customerLoginDialog" aria-labelledby="authDialogTitle">
+  <div class="auth-dialog-container">
+    <h2 id="authDialogTitle">כניסה לחשבון</h2>
+    
+    <!-- Auth Tabs -->
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab active" role="tab" aria-selected="true" aria-controls="loginPanel" id="loginTab">
+        התחברות
+      </button>
+      <button type="button" class="auth-tab" role="tab" aria-selected="false" aria-controls="registerPanel" id="registerTab">
+        הרשמה
+      </button>
+    </div>
+
+    <!-- Login Panel -->
+    <div id="loginPanel" class="auth-panel active" role="tabpanel" aria-labelledby="loginTab">
+      <form id="customerLoginForm" class="form-grid" novalidate>
+        <label for="custEmail">אימייל</label>
+        <input id="custEmail" name="email" type="email" required inputmode="email" autocomplete="email" />
+
+        <label for="custPassword">סיסמה</label>
+        <div class="password-wrapper">
+          <input id="custPassword" name="password" type="password" required autocomplete="current-password" />
+          <button type="button" class="password-toggle" aria-label="הצג/הסתר סיסמה" data-toggle-password="custPassword">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="primary">כניסה</button>
+        <p id="customerLoginError" class="error" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <!-- Register Panel -->
+    <div id="registerPanel" class="auth-panel" role="tabpanel" aria-labelledby="registerTab" hidden>
+      <form id="customerRegisterForm" class="form-grid" novalidate>
+        <label for="regName">שם מלא</label>
+        <input id="regName" name="name" type="text" required autocomplete="name" />
+
+        <label for="regEmail">אימייל</label>
+        <input id="regEmail" name="email" type="email" required inputmode="email" autocomplete="email" />
+
+        <label for="regPassword">סיסמה</label>
+        <div class="password-wrapper">
+          <input id="regPassword" name="password" type="password" required autocomplete="new-password" minlength="6" />
+          <button type="button" class="password-toggle" aria-label="הצג/הסתר סיסמה" data-toggle-password="regPassword">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+
+        <label for="regPasswordConfirm">אימות סיסמה</label>
+        <div class="password-wrapper">
+          <input id="regPasswordConfirm" name="passwordConfirm" type="password" required autocomplete="new-password" minlength="6" />
+          <button type="button" class="password-toggle" aria-label="הצג/הסתר סיסמה" data-toggle-password="regPasswordConfirm">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="primary">הרשמה</button>
+        <p id="customerRegisterError" class="error" role="alert" hidden></p>
+        <p style="margin-top:.5rem;color:var(--muted);font-size:.85rem">בהרשמה את/ה מסכימ/ה לתנאי השימוש ומדיניות הפרטיות</p>
+      </form>
+    </div>
+  </div>
+</dialog>

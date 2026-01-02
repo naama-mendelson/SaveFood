@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>בחירת לוגו - SAVEFOOD</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #101113;
+      color: #f6f7f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      min-height: 100vh;
+    }
+    h1 {
+      text-align: center;
+      color: #25a18e;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #a9afbb;
+      margin-bottom: 30px;
+    }
+    .options-grid {
+      display: grid;
+      gap: 30px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .option-card {
+      background: #1a1c20;
+      border: 2px solid #2a2d33;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .option-card:hover {
+      border-color: #25a18e;
+      box-shadow: 0 8px 32px rgba(37, 161, 142, 0.2);
+      transform: translateY(-4px);
+    }
+    .option-card h2 {
+      color: #25a18e;
+      margin: 0 0 20px 0;
+      font-size: 20px;
+    }
+    .option-card p {
+      color: #a9afbb;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+    .logo-container {
+      background: #101113;
+      padding: 30px;
+      border-radius: 12px;
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100px;
+    }
+    button {
+      background: linear-gradient(180deg, #25a18e, #1d8f7e);
+      border: none;
+      color: #062b25;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 161, 142, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 בחרי את הלוגו שהכי מתאים</h1>
+  <p class="subtitle">לחצי על "בחר לוגו זה" כדי להחיל</p>
+
+  <div class="options-grid">
+    <!-- אופציה 1: טיפוגרפיה עבה ומודרנית -->
+    <div class="option-card">
+      <h2>אופציה 1: Bold & Modern</h2>
+      <p>טיפוגרפיה עבה מאוד עם צללים, בולטת מאוד על רקע כהה</p>
+      <div class="logo-container">
+        <svg width="240" height="60" viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="glow1">
+              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <text x="120" y="40" font-family="system-ui, -apple-system, sans-serif" 
+                font-size="32" font-weight="900" fill="#f6f7f9" 
+                text-anchor="middle" letter-spacing="1" filter="url(#glow1)">
+            SAVEFOOD
+          </text>
+          <circle cx="210" cy="35" r="4" fill="#25a18e"/>
+          <path d="M115 28 L118 22 L121 28 L127 28 L122 32 L124 38 L118 34 L112 38 L114 32 L109 28 Z" 
+                fill="#25a18e" opacity="0.9"/>
+        </svg>
+      </div>
+      <button onclick="selectLogo(1)">✅ בחר לוגו זה</button>
+    </div>
+
+    <!-- אופציה 2: עם מסגרת ואייקון -->
+    <div class="option-card">
+      <h2>אופציה 2: Framed & Icon</h2>
+      <p>עם מסגרת מעוגלת ואייקון עלה, מאוד בולט ומוגדר</p>
+      <div class="logo-container">
+        <svg width="260" height="70" viewBox="0 0 260 70" xmlns="http://www.w3.org/2000/svg">
+          <!-- מסגרת -->
+          <rect x="5" y="10" width="250" height="50" rx="25" 
+                fill="none" stroke="#25a18e" stroke-width="2.5" opacity="0.6"/>
+          
+          <!-- אייקון עלה -->
+          <g transform="translate(20, 25)">
+            <path d="M15 5 Q20 0 25 5 Q22 12 20 20 Q18 12 15 5" 
+                  fill="#25a18e" stroke="#1d8f7e" stroke-width="1.5"/>
+            <circle cx="20" cy="25" r="8" fill="#25a18e"/>
+            <ellipse cx="20" cy="25" rx="7" ry="8" fill="#1d8f7e"/>
+          </g>
+          
+          <!-- טקסט -->
+          <text x="130" y="45" font-family="system-ui, -apple-system, sans-serif" 
+                font-size="28" font-weight="900" fill="#f6f7f9" 
+                text-anchor="middle" letter-spacing="2">
+            SAVEFOOD
+          </text>
+        </svg>
+      </div>
+      <button onclick="selectLogo(2)">✅ בחר לוגו זה</button>
+    </div>
+
+    <!-- אופציה 3: גרדיאנט צבעוני -->
+    <div class="option-card">
+      <h2>אופציה 3: Gradient & Shine</h2>
+      <p>גרדיאנט ירוק-כחול עם ברק, מאוד בולט ומודרני</p>
+      <div class="logo-container">
+        <svg width="240" height="60" viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#25a18e;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#5bc9b3;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#25a18e;stop-opacity:1" />
+            </linearGradient>
+            <filter id="shine3">
+              <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          
+          <!-- טקסט עם גרדיאנט -->
+          <text x="120" y="40" font-family="system-ui, -apple-system, sans-serif" 
+                font-size="34" font-weight="900" fill="url(#grad3)" 
+                text-anchor="middle" letter-spacing="0" filter="url(#shine3)">
+            SAVEFOOD
+          </text>
+          
+          <!-- קו תחתון מנצנץ -->
+          <line x1="30" y1="48" x2="210" y2="48" stroke="url(#grad3)" stroke-width="3" opacity="0.7"/>
+          
+          <!-- כוכבים קטנים -->
+          <circle cx="25" cy="30" r="3" fill="#5bc9b3" opacity="0.8"/>
+          <circle cx="215" cy="30" r="3" fill="#5bc9b3" opacity="0.8"/>
+        </svg>
+      </div>
+      <button onclick="selectLogo(3)">✅ בחר לוגו זה</button>
+    </div>
+
+    <!-- אופציה 4: מינימליסטי עבה -->
+    <div class="option-card">
+      <h2>אופציה 4: Minimal Bold</h2>
+      <p>פשוט, נקי, עבה מאוד - בולט בלי קישוטים מיותרים</p>
+      <div class="logo-container">
+        <svg width="230" height="60" viewBox="0 0 230 60" xmlns="http://www.w3.org/2000/svg">
+          <!-- רקע עדין -->
+          <rect x="10" y="15" width="210" height="35" rx="8" fill="#1a1c20" opacity="0.5"/>
+          
+          <!-- טקסט עבה -->
+          <text x="115" y="42" font-family="system-ui, -apple-system, sans-serif" 
+                font-size="30" font-weight="900" fill="#f6f7f9" 
+                text-anchor="middle" letter-spacing="3">
+            SAVEFOOD
+          </text>
+          
+          <!-- נקודה ירוקה -->
+          <circle cx="205" cy="37" r="5" fill="#25a18e"/>
+        </svg>
+      </div>
+      <button onclick="selectLogo(4)">✅ בחר לוגו זה</button>
+    </div>
+  </div>
+
+  <script>
+    function selectLogo(option) {
+      alert(`בחרת באופציה ${option}! עכשיו אני אשים את הלוגו באתר.`);
+      // שמירת הבחירה
+      localStorage.setItem('selectedLogo', option);
+      // הודעה למשתמש
+      const btn = event.target;
+      btn.textContent = '✅ נבחר!';
+      btn.style.background = 'linear-gradient(180deg, #5bc9b3, #25a18e)';
+    }
+  </script>
+
+  <div style="background: #1a1c20; padding: 20px; border-radius: 12px; text-align: center; max-width: 600px; border: 1px solid #2a2d33;">
+    <p style="margin: 0; color: #f6f7f9; font-size: 16px;">
+      💡 <strong>טיפ:</strong> כל הלוגואים מותאמים לרקע כהה ובהיר
+    </p>
+    <p style="margin: 10px 0 0 0; color: #a9afbb; font-size: 14px;">
+      לאחר הבחירה, תגידי לי איזה מספר בחרת ואני אשים אותו באתר
+    </p>
+  </div>
+</body>
+</html>

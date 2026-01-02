@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAVEFOOD - מדיניות פרטיות</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="card" style="max-width:1040px;margin-inline:auto">
+    <h2>איך אנו משתמשים בנתונים</h2>
+    <p class="muted">אנו משתמשים באחסון מקומי (LocalStorage) ולעיתים בעוגיות (Cookies) כדי לשמור העדפות, להציג חוויית משתמש טובה יותר, ולאבטחת המערכת. איננו מוכרים מידע לגורמי צד שלישי.</p>
+    <h3>מה נשמר בדפדפן</h3>
+    <ul>
+      <li>העדפת ערכת צבעים (בהיר/כהה)</li>
+      <li>עגלת קניות / פריטים שנשמרו</li>
+      <li>מצב כניסה בסיסי</li>
+      <li>אישור להסכמה לעוגיות</li>
+    </ul>
+    <h3>שליטה והסרה</h3>
+    <p>ניתן לנקות נתונים דרך הגדרות הדפדפן או דרך קישור איפוס הדמו <code>?reset=1</code>.</p>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./assets/js/header.js"></script>
+  <script type="module" src="./assets/js/nav.js"></script>
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap">
+      <div class="cols">
+        <section aria-labelledby="fContact">
+          <h3 id="fContact" class="visually-hidden">פרטי קשר</h3>
+          <p class="muted">דוא"ל: support@savefood.local</p>
+          <p class="muted">טלפון: 03-555-0000</p>
+        </section>
+        <nav aria-labelledby="fLinks">
+          <h3 id="fLinks" class="visually-hidden">קישורים</h3>
+          <a href="./privacy.html" aria-current="page">מדיניות פרטיות</a>
+          <br />
+          <a href="./terms.html">תנאי שימוש</a>
+        </nav>
+      </div>
+      <small>© כל הזכויות שמורות SAVEFOOD</small>
+    </div>
+  </footer>
+</body>
+</html>

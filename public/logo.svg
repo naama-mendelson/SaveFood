@@ -1,0 +1,44 @@
+<svg width="200" height="80" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- מעגל חיצוני -->
+  <circle cx="100" cy="35" r="30" fill="none" stroke="currentColor" stroke-width="5"/>
+  
+  <!-- מזלג (שמאל) -->
+  <g transform="translate(75, 15)">
+    <!-- ידית המזלג -->
+    <rect x="8" y="15" width="4" height="25" fill="currentColor" rx="1"/>
+    <!-- שיני המזלג -->
+    <rect x="4" y="5" width="2.5" height="12" fill="currentColor" rx="1"/>
+    <rect x="7.5" y="5" width="2.5" height="12" fill="currentColor" rx="1"/>
+    <rect x="11" y="5" width="2.5" height="12" fill="currentColor" rx="1"/>
+    <rect x="14.5" y="5" width="2.5" height="12" fill="currentColor" rx="1"/>
+  </g>
+  
+  <!-- כף (ימין) -->
+  <g transform="translate(105, 15)">
+    <!-- ראש הכף -->
+    <ellipse cx="10" cy="10" rx="7" ry="9" fill="currentColor"/>
+    <!-- ידית הכף -->
+    <rect x="8" y="15" width="4" height="25" fill="currentColor" rx="1"/>
+  </g>
+  
+  <!-- לב ירוק באמצע -->
+  <path d="M100 28 
+           C100 28, 97 24, 93 24 
+           C89 24, 87 27, 87 30 
+           C87 34, 100 42, 100 42 
+           C100 42, 113 34, 113 30 
+           C113 27, 111 24, 107 24 
+           C103 24, 100 28, 100 28 Z" 
+        fill="#25a18e"/>
+  
+  <!-- טקסט SAVEFOOD -->
+  <text x="100" y="72" 
+        font-family="system-ui, -apple-system, sans-serif" 
+        font-size="22" 
+        font-weight="900" 
+        fill="currentColor" 
+        text-anchor="middle"
+        letter-spacing="2">
+    SAVEFOOD
+  </text>
+</svg>

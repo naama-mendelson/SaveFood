@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAVEFOOD - התחברות מנהל</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: var(--bg);
+    }
+
+    .login-container {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 1.25rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      padding: 2.5rem;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .login-logo {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    .login-subtitle {
+      color: var(--muted);
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: var(--field);
+      border: 1px solid var(--border);
+      color: var(--input-text);
+      border-radius: 0.6rem;
+      font-size: 1rem;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: 2px solid transparent;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+
+    .form-input.error,
+    .form-select.error {
+      border-color: var(--danger);
+    }
+
+    .form-input:disabled,
+    .form-select:disabled {
+      background: color-mix(in oklab, var(--muted) 20%, var(--field));
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .error-message {
+      color: var(--danger);
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 88%, black 0%), color-mix(in oklab, var(--accent) 78%, black 10%));
+      color: #062b25;
+      border: none;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 161, 142, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+      margin-top: 1rem;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 161, 142, 0.35);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .btn-login:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      filter: grayscale(0.3);
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .back-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-link a:hover {
+      color: color-mix(in oklab, var(--accent) 80%, white);
+      text-decoration: underline;
+    }
+
+    .info-box {
+      background: var(--field);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .info-box strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 2rem 1.5rem;
+      }
+
+      .login-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <div class="login-logo">🍽️</div>
+      <h1 class="login-title">SAVEFOOD</h1>
+      <p class="login-subtitle">מערכת ניהול חנויות</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="email">אימייל</label>
+        <input 
+          type="email" 
+          id="email" 
+          class="form-input" 
+          placeholder="your@email.com"
+          autocomplete="email"
+          required
+        />
+        <div class="error-message" id="emailError">יש להזין אימייל תקין</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="shop">בחר חנות</label>
+        <select id="shop" class="form-select" required>
+          <option value="">-- בחר חנות --</option>
+        </select>
+        <div class="error-message" id="shopError">יש לבחור חנות</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">סיסמת מנהל</label>
+        <input 
+          type="password" 
+          id="password" 
+          class="form-input" 
+          placeholder="הזן סיסמת מנהל"
+          autocomplete="current-password"
+          required
+        />
+        <div class="error-message" id="passwordError">סיסמה שגויה</div>
+      </div>
+
+      <button type="submit" class="btn-login" id="submitBtn">
+        כניסה למערכת
+      </button>
+    </form>
+
+    <div class="back-link">
+      <a href="./home.html">← חזרה לעמוד הבית</a>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/adminLogin.js"></script>
+</body>
+</html>

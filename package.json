@@ -1,0 +1,17 @@
+{
+  "name": "food-rescue-shop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "serve": "lite-server",
+    "dev": "concurrently \"npm run watch\" \"npm run serve\" --names \"TSC,SERVER\" --prefix-colors \"cyan,green\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "lite-server": "^2.6.1",
+    "typescript": "^5.4.0"
+  }
+}
